@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRE Advocate | Smarter Commercial Real Estate Decisions</title>
+<meta name="description" content="CRE Advocate helps tenants, buyers, and operators make smarter commercial real estate decisions before they get expensive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b1f3b;
+    --navy-light: #132a50;
+    --sand: #c2a46d;
+    --sand-light: #e8d9b8;
+    --cream: #f7f6f1;
+    --cream-dark: #eeece4;
+    --ink: #1f2933;
+    --muted: #667085;
+    --white: #ffffff;
+    --radius: 12px;
+    --max-width: 1100px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-links .btn-nav {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .nav-links .btn-nav:hover { background: var(--navy-light); color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-text h3 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--navy);
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-secondary:hover { background: var(--cream-dark); transform: translateY(-1px); }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: var(--radius);
+    display: block;
+    object-fit: cover;
+    height: 420px;
+    box-shadow: 0 20px 60px rgba(11,31,59,0.12);
+  }
+
+  /* ── SECTIONS ── */
+  section { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; }
+
+  .divider { border: none; border-top: 1px solid var(--cream-dark); max-width: var(--max-width); margin: 0 auto; }
+
+  /* ── WHO IT'S FOR ── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .audience-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .audience-card:hover { box-shadow: 0 8px 32px rgba(11,31,59,0.08); transform: translateY(-2px); }
+
+  .audience-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .audience-card p { font-size: 0.95rem; color: var(--muted); }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 4rem;
+    max-width: var(--max-width);
+    margin: 0 auto 0;
+  }
+
+  .philosophy-wrap { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; }
+
+  .philosophy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+
+  .philosophy p { color: rgba(255,255,255,0.78); max-width: 620px; margin-bottom: 1rem; font-size: 1rem; }
+
+  .philosophy-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .pillar h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar p { font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+
+  /* ── BOOK ── */
+  .book-section { background: var(--white); }
+
+  .book-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .book-cover {
+    width: 180px;
+    background: var(--navy);
+    border-radius: 8px;
+    aspect-ratio: 2/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 8px 8px 0px var(--sand);
+    flex-shrink: 0;
+  }
+
+  .book-cover span {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .book-cover .book-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    color: var(--sand);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  .book-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .book-text p { color: var(--muted); margin-bottom: 1.5rem; max-width: 520px; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    background: var(--cream-dark);
+  }
+
+  .newsletter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .newsletter-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .newsletter-inner p { color: var(--muted); margin-bottom: 2rem; }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .newsletter-form input:focus { border-color: var(--navy); }
+
+  .newsletter-form button {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 1.6rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .newsletter-form button:hover { background: var(--navy-light); }
+
+  .newsletter-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1rem; display: block; margin-bottom: 0.5rem; }
+
+  footer a { color: var(--sand); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
+    .hero-image { order: -1; }
+    .hero-image img { height: 260px; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .philosophy { padding: 2.5rem 1.5rem; }
+    .philosophy-pillars { grid-template-columns: 1fr; gap: 1.5rem; }
+    .book-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .book-cover { width: 140px; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">CRE Advocate</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#newsletter" class="btn-nav">Newsletter</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="section-label">Commercial Real Estate · Explained Clearly</p>
+    <h1>Make smarter CRE decisions before they get expensive.</h1>
+    <h3>Clear, practical guidance for navigating leases, purchases, and expansion decisions.</h3>
+    <p>CRE Advocate helps tenants, buyers, and operators understand the real-world impact of commercial real estate decisions—before the fine print turns into a business problem.</p>
+    <div class="btn-group">
+      <a href="#newsletter" class="btn-primary">Join The Lease Letter</a>
+      <a href="#book" class="btn-secondary">See the book</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=1200&q=80" alt="Retail storefronts and commercial street frontage">
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WHO IT'S FOR -->
+<section id="about">
+  <p class="section-label">Who This Is For</p>
+  <h2 class="section-title">Real guidance for high-stakes decisions.</h2>
+  <div class="audience-grid">
+    <div class="audience-card">
+      <h3>Tenants</h3>
+      <p>Understand lease terms before they become operational problems. Know what you're signing before it costs you.</p>
+    </div>
+    <div class="audience-card">
+      <h3>Buyers</h3>
+      <p>Spot the assumptions, risks, and deal terms that shape the outcome long after closing day.</p>
+    </div>
+    <div class="audience-card">
+      <h3>Growing Operators</h3>
+      <p>Make expansion decisions with a clearer real estate lens. Location two shouldn't be harder than location one.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PHILOSOPHY -->
+<div class="philosophy-wrap">
+  <div class="philosophy">
+    <p class="section-label" style="color:var(--sand);">The Approach</p>
+    <h2>Advocacy without the knife fight.</h2>
+    <p>CRE Advocate is pro-informed decision—not anti-landlord, anti-seller, or anti-broker. Good commercial real estate deals depend on clarity.</p>
+    <p>This is where that clarity comes from.</p>
+    <div class="philosophy-pillars">
+      <div class="pillar">
+        <h4>Plain English</h4>
+        <p>No alphabet soup unless it comes with a translation.</p>
+      </div>
+      <div class="pillar">
+        <h4>Real-World Judgment</h4>
+        <p>Not every term is a crisis. Some are simply expensive later.</p>
+      </div>
+      <div class="pillar">
+        <h4>Deal-Aware</h4>
+        <p>Strong advice that respects how transactions actually get done.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK -->
+<div class="book-section" id="book">
+  <div class="book-inner">
+    <div class="book-cover">
+      <span>CRE Leasing 101</span>
+      <span class="book-sub">CRE Advocate</span>
+    </div>
+    <div class="book-text">
+      <p class="section-label">The Book</p>
+      <h2>CRE Leasing 101</h2>
+      <p>A practical guide to understanding commercial leases before you sign. Built for first-time tenants, small business owners, restaurant operators, and anyone trying to understand which parts of a lease actually matter.</p>
+      <a href="#" class="btn-primary">Coming soon — join the list</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section" id="newsletter">
+  <div class="newsletter-inner">
+    <p class="section-label">Free Newsletter</p>
+    <h2>The Lease Letter</h2>
+    <p>Commercial real estate explained clearly—one decision at a time. Join free. No spam. Unsubscribe anytime.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="text" placeholder="First name" required>
+      <input type="email" placeholder="Email address" required>
+      <button type="submit">Join free</button>
+    </form>
+    <p class="newsletter-note">Free to join · No spam · Unsubscribe anytime</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>CRE Advocate</strong>
+  <p><a href="mailto:hello@creadvocate.com">hello@creadvocate.com</a> &nbsp;·&nbsp; <a href="#">LinkedIn</a> &nbsp;·&nbsp; <a href="#">Instagram</a></p>
+  <p style="margin-top:0.75rem;">© 2026 CRE Advocate. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
